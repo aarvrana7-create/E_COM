@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+html,
+#root,
+body{
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+}
+*{
+    box-sizing: border-box;
+}
+
+:root{
+    --dark-bg: rgb(2,36,28);
+    --light-bg: rgb(226, 252, 246);
+}
