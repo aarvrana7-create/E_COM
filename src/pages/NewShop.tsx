@@ -15,7 +15,7 @@ export default function NewShop() {
 
   useEffect(()=>{
     async function getUser() {
-      let res= await fetch('http://192.168.43.7:5000/getme', {
+      let res= await fetch('http://localhost:5000/getme', {
         credentials: "include",
         method: "GET"
       })

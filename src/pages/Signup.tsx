@@ -1,6 +1,5 @@
 import { useState } from "react";
 interface User {
-  id: string;
   f_name: string;
   l_name: string;
   password: string;
@@ -9,21 +8,48 @@ interface User {
 
 export default function SignUp() {
   const [user, setUser] = useState<User>({
-    id: "",
     f_name: "",
     l_name: "",
     password: "",
     email: "",
   });
+   async function signClick(){
+    if (!user.f_name || !user.email || !user.password){
+      return;
+    }
+    try{
+      let res= await fetch("http://localhost:5000/adduser",{
+      method: 'POST',
+      headers:{
+        'Content-Type': "application/json"
+      },
+      body: JSON.stringify(user)
+    })
+    if (!res.ok){
+      console.log("Sign up failed!")
+    }
+    let data=await res.json()
 
+    console.log("Data in signClick (frontend): ", data)
+    
+    window.location.href= data.path
+    } catch(err){
+      console.log("Error in (signClick) frontend: ", err)
+    }
+    
+
+   }
   async function handleG(){
-    window.location.href= ("http://192.168.43.7:5000/auth/google")
+    window.location.href= ("http://localhost:5000/auth/google")
   }
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-950 p-4">
       <form
-        // onSubmit={}
+        onSubmit={(e) => {
+    e.preventDefault();
+    signClick();
+  }}
         className="w-full max-w-md space-y-5 rounded-2xl bg-gray-900 p-8 shadow-xl"
       >
         <div className="text-center">
@@ -77,6 +103,7 @@ export default function SignUp() {
         />
 
         <button
+        
           type="submit"
           className="w-full rounded-lg bg-blue-600 p-3 font-semibold text-white transition hover:bg-blue-700"
         >

@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { getMe } from "../controllers/user.controller.js";
+import { getMe } from "../controllers/user.utils.controller.js";
 
 let user_route= Router()
 

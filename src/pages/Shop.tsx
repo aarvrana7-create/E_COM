@@ -12,7 +12,7 @@ export default function ShopPage() {
   useEffect(() => {
     async function getShop() {
       try {
-        const res = await fetch("http://192.168.43.7:5000/getshop", {
+        const res = await fetch("http://localhost:5000/getshop", {
           method: "GET",
           credentials: "include",
         });
@@ -37,7 +37,7 @@ export default function ShopPage() {
     if (!shop.name.trim()) return;
 
     try {
-      const res = await fetch("http://192.168.43.7:5000/addshop/", {
+      const res = await fetch("http://localhost:5000/addshop/", {
         method: "POST",
         credentials: "include",
         headers: {
